@@ -1,1 +1,299 @@
 
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="description"
+          content="CyberPulse - Desarrollo de software y soluciones tecnológicas para empresas.">
+
+    <title>CyberPulse | Desarrollo de Software</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            color: #1f2937;
+            background: #f8fafc;
+            line-height: 1.6;
+        }
+
+        header {
+            background: #111827;
+            color: white;
+            padding: 20px 8%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 26px;
+            font-weight: bold;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            margin-left: 25px;
+        }
+
+        nav a:hover {
+            text-decoration: underline;
+        }
+
+        .hero {
+            min-height: 500px;
+            display: flex;
+            align-items: center;
+            padding: 70px 8%;
+            background: white;
+        }
+
+        .hero-content {
+            max-width: 800px;
+        }
+
+        .hero h1 {
+            font-size: 52px;
+            margin-bottom: 20px;
+            color: #111827;
+        }
+
+        .hero h1 span {
+            color: #2563eb;
+        }
+
+        .hero p {
+            font-size: 20px;
+            color: #4b5563;
+            margin-bottom: 30px;
+        }
+
+        .button {
+            display: inline-block;
+            background: #2563eb;
+            color: white;
+            padding: 13px 25px;
+            border-radius: 6px;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .section {
+            padding: 70px 8%;
+        }
+
+        .section h2 {
+            text-align: center;
+            font-size: 34px;
+            margin-bottom: 45px;
+            color: #111827;
+        }
+
+        .services {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 25px;
+        }
+
+        .service {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+        }
+
+        .service h3 {
+            margin-bottom: 12px;
+            color: #2563eb;
+        }
+
+        .service p {
+            color: #4b5563;
+        }
+
+        .about {
+            background: #eef2ff;
+        }
+
+        .about-content {
+            max-width: 900px;
+            margin: auto;
+            text-align: center;
+        }
+
+        .contact {
+            text-align: center;
+            background: white;
+        }
+
+        footer {
+            background: #111827;
+            color: #d1d5db;
+            text-align: center;
+            padding: 30px 8%;
+        }
+
+        footer a {
+            color: #93c5fd;
+            text-decoration: none;
+            margin: 0 10px;
+        }
+
+        @media (max-width: 700px) {
+            header {
+                flex-direction: column;
+                gap: 15px;
+            }
+
+            nav a {
+                margin: 0 8px;
+            }
+
+            .hero h1 {
+                font-size: 38px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">CyberPulse</div>
+
+    <nav>
+        <a href="#servicios">Servicios</a>
+        <a href="#nosotros">Nosotros</a>
+        <a href="#contacto">Contacto</a>
+    </nav>
+</header>
+
+<section class="hero">
+    <div class="hero-content">
+
+        <h1>
+            Soluciones de software
+            <span>para empresas</span>
+        </h1>
+
+        <p>
+            Desarrollo de aplicaciones web, automatización de procesos
+            e integración de tecnologías para mejorar la gestión de las
+            organizaciones.
+        </p>
+
+        <a href="#contacto" class="button">
+            Contactarnos
+        </a>
+
+    </div>
+</section>
+
+<section id="servicios" class="section">
+
+    <h2>Servicios</h2>
+
+    <div class="services">
+
+        <div class="service">
+            <h3>Desarrollo de software</h3>
+            <p>
+                Desarrollo de aplicaciones empresariales personalizadas
+                de acuerdo con las necesidades de cada organización.
+            </p>
+        </div>
+
+        <div class="service">
+            <h3>Aplicaciones web</h3>
+            <p>
+                Sistemas web modernos, seguros y accesibles desde
+                computadores y dispositivos móviles.
+            </p>
+        </div>
+
+        <div class="service">
+            <h3>Automatización</h3>
+            <p>
+                Automatización de procesos para reducir tareas manuales
+                y mejorar la eficiencia de las organizaciones.
+            </p>
+        </div>
+
+        <div class="service">
+            <h3>Integraciones</h3>
+            <p>
+                Integración de aplicaciones con APIs y servicios externos
+                para conectar diferentes sistemas.
+            </p>
+        </div>
+
+    </div>
+
+</section>
+
+<section id="nosotros" class="section about">
+
+    <div class="about-content">
+
+        <h2>CyberPulse</h2>
+
+        <p>
+            CyberPulse es un proyecto dedicado al desarrollo de soluciones
+            de software personalizadas para organizaciones y empresas.
+        </p>
+
+        <br>
+
+        <p>
+            Nuestro objetivo es utilizar tecnología para simplificar
+            procesos, mejorar la gestión de información y desarrollar
+            herramientas adaptadas a las necesidades de cada cliente.
+        </p>
+
+    </div>
+
+</section>
+
+<section id="contacto" class="section contact">
+
+    <h2>Contacto</h2>
+
+    <p>
+        Para información sobre nuestros servicios,
+        puede ponerse en contacto con nosotros.
+    </p>
+
+    <br>
+
+    <p>
+        <strong>Email:</strong>
+        contacto@cyberpulse.com
+    </p>
+
+</section>
+
+<footer>
+
+    <p>
+        © 2026 CyberPulse. Todos los derechos reservados.
+    </p>
+
+    <br>
+
+    <a href="privacidad.html">Política de privacidad</a>
+
+    <a href="terminos.html">Términos del servicio</a>
+
+</footer>
+
+</body>
+</html>
