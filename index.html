@@ -3,163 +3,390 @@
 <html lang="es">
 <head>
     <meta charset="UTF-8">
-
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
     <meta name="description"
-          content="CyberPulse - Desarrollo de software y soluciones tecnológicas para empresas.">
+          content="Portafolio profesional de desarrollador Full Stack .NET. C#, ASP.NET Core Web API, Blazor, .NET MAUI y SQL Server.">
 
-    <title>CyberPulse | Desarrollo de Software</title>
+    <meta name="theme-color" content="#0b1120">
+
+    <title>Desarrollador Full Stack .NET | Portafolio</title>
 
     <style>
+        :root {
+            --background: #0b1120;
+            --surface: #111c30;
+            --surface-light: #17243a;
+            --primary: #38bdf8;
+            --secondary: #818cf8;
+            --text: #f1f5f9;
+            --muted: #a5b4c8;
+            --border: #26364e;
+        }
+
         * {
             box-sizing: border-box;
             margin: 0;
             padding: 0;
         }
 
+        html {
+            scroll-behavior: smooth;
+        }
+
         body {
             font-family: Arial, Helvetica, sans-serif;
-            color: #1f2937;
-            background: #f8fafc;
-            line-height: 1.6;
+            background: var(--background);
+            color: var(--text);
+            line-height: 1.7;
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none;
+        }
+
+        .container {
+            width: min(1120px, 90%);
+            margin: auto;
         }
 
         header {
-            background: #111827;
-            color: white;
-            padding: 20px 8%;
+            position: sticky;
+            top: 0;
+            z-index: 10;
+            background: rgba(11, 17, 32, .95);
+            border-bottom: 1px solid var(--border);
+            backdrop-filter: blur(12px);
+        }
+
+        .navbar {
+            min-height: 76px;
             display: flex;
             justify-content: space-between;
             align-items: center;
+            gap: 20px;
         }
 
         .logo {
-            font-size: 26px;
+            font-size: 23px;
             font-weight: bold;
+            color: var(--primary);
+        }
+
+        nav {
+            display: flex;
+            gap: 28px;
         }
 
         nav a {
-            color: white;
-            text-decoration: none;
-            margin-left: 25px;
+            color: var(--muted);
+            font-size: 14px;
+            transition: color .2s;
         }
 
         nav a:hover {
-            text-decoration: underline;
+            color: var(--primary);
         }
 
         .hero {
-            min-height: 500px;
+            min-height: 580px;
             display: flex;
             align-items: center;
-            padding: 70px 8%;
-            background: white;
+            padding: 90px 0;
+            background:
+                radial-gradient(ellipse at 85% 30%,
+                rgba(56, 189, 248, .13), transparent 40%);
         }
 
         .hero-content {
-            max-width: 800px;
+            max-width: 850px;
+        }
+
+        .tag {
+            display: inline-block;
+            padding: 7px 15px;
+            border: 1px solid rgba(56, 189, 248, .4);
+            border-radius: 30px;
+            color: var(--primary);
+            font-size: 13px;
+            margin-bottom: 25px;
         }
 
         .hero h1 {
-            font-size: 52px;
-            margin-bottom: 20px;
-            color: #111827;
+            font-size: clamp(38px, 6vw, 64px);
+            line-height: 1.15;
+            margin-bottom: 25px;
+            letter-spacing: -1.5px;
         }
 
         .hero h1 span {
-            color: #2563eb;
+            color: var(--primary);
         }
 
         .hero p {
-            font-size: 20px;
-            color: #4b5563;
-            margin-bottom: 30px;
+            max-width: 720px;
+            color: var(--muted);
+            font-size: 19px;
+            margin-bottom: 32px;
+        }
+
+        .buttons {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
         }
 
         .button {
             display: inline-block;
-            background: #2563eb;
-            color: white;
-            padding: 13px 25px;
-            border-radius: 6px;
-            text-decoration: none;
+            padding: 13px 24px;
+            border-radius: 7px;
             font-weight: bold;
+            font-size: 14px;
+            transition: .2s;
+        }
+
+        .button-primary {
+            background: var(--primary);
+            color: #082032;
+        }
+
+        .button-primary:hover {
+            background: #7dd3fc;
+            transform: translateY(-2px);
+        }
+
+        .button-outline {
+            border: 1px solid var(--border);
+            color: var(--text);
+        }
+
+        .button-outline:hover {
+            border-color: var(--primary);
+            color: var(--primary);
         }
 
         .section {
-            padding: 70px 8%;
+            padding: 85px 0;
         }
 
-        .section h2 {
+        .section-heading {
             text-align: center;
+            margin-bottom: 48px;
+        }
+
+        .section-heading h2 {
             font-size: 34px;
-            margin-bottom: 45px;
-            color: #111827;
-        }
-
-        .services {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-            gap: 25px;
-        }
-
-        .service {
-            background: white;
-            padding: 30px;
-            border-radius: 10px;
-            box-shadow: 0 4px 15px rgba(0,0,0,0.08);
-        }
-
-        .service h3 {
             margin-bottom: 12px;
-            color: #2563eb;
         }
 
-        .service p {
-            color: #4b5563;
+        .section-heading p {
+            color: var(--muted);
+        }
+
+        .highlight {
+            color: var(--primary);
         }
 
         .about {
-            background: #eef2ff;
+            background: var(--surface);
         }
 
         .about-content {
-            max-width: 900px;
+            max-width: 850px;
             margin: auto;
             text-align: center;
         }
 
+        .about-content p {
+            color: var(--muted);
+            margin-bottom: 18px;
+            font-size: 16px;
+        }
+
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+            gap: 22px;
+        }
+
+        .skill-card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 27px;
+            transition: transform .2s, border-color .2s;
+        }
+
+        .skill-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--primary);
+        }
+
+        .skill-icon {
+            font-size: 29px;
+            margin-bottom: 15px;
+        }
+
+        .skill-card h3 {
+            color: var(--primary);
+            margin-bottom: 12px;
+            font-size: 19px;
+        }
+
+        .skill-card p {
+            color: var(--muted);
+            font-size: 14px;
+        }
+
+        .technologies {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 18px;
+        }
+
+        .tech {
+            background: var(--surface-light);
+            border: 1px solid var(--border);
+            color: #cbd5e1;
+            border-radius: 5px;
+            padding: 5px 10px;
+            font-size: 12px;
+        }
+
+        .project-card {
+            max-width: 850px;
+            margin: auto;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            padding: 35px;
+        }
+
+        .project-card h3 {
+            font-size: 25px;
+            margin-bottom: 15px;
+        }
+
+        .project-card p {
+            color: var(--muted);
+            margin-bottom: 20px;
+        }
+
+        .project-details {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+            gap: 15px;
+            margin: 25px 0;
+        }
+
+        .project-detail {
+            background: var(--surface-light);
+            padding: 17px;
+            border-radius: 8px;
+        }
+
+        .project-detail strong {
+            display: block;
+            color: var(--primary);
+            margin-bottom: 5px;
+        }
+
+        .project-detail span {
+            font-size: 13px;
+            color: var(--muted);
+        }
+
+        .services {
+            background: var(--surface);
+        }
+
+        .services-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 22px;
+        }
+
+        .service {
+            padding: 25px;
+            background: var(--background);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+        }
+
+        .service h3 {
+            color: var(--primary);
+            margin-bottom: 12px;
+        }
+
+        .service p {
+            color: var(--muted);
+            font-size: 14px;
+        }
+
         .contact {
             text-align: center;
-            background: white;
+        }
+
+        .contact-content {
+            max-width: 700px;
+            margin: auto;
+        }
+
+        .contact-content p {
+            color: var(--muted);
+            margin-bottom: 28px;
         }
 
         footer {
-            background: #111827;
-            color: #d1d5db;
+            border-top: 1px solid var(--border);
+            padding: 28px 0;
             text-align: center;
-            padding: 30px 8%;
+            color: var(--muted);
+            font-size: 13px;
         }
 
         footer a {
-            color: #93c5fd;
-            text-decoration: none;
-            margin: 0 10px;
+            color: var(--primary);
         }
 
-        @media (max-width: 700px) {
-            header {
+        @media (max-width: 650px) {
+            .navbar {
                 flex-direction: column;
+                padding: 18px 0;
+            }
+
+            nav {
+                flex-wrap: wrap;
+                justify-content: center;
                 gap: 15px;
             }
 
-            nav a {
-                margin: 0 8px;
+            .hero {
+                min-height: auto;
+                padding: 75px 0;
             }
 
-            .hero h1 {
-                font-size: 38px;
+            .hero p {
+                font-size: 16px;
+            }
+
+            .section {
+                padding: 65px 0;
+            }
+
+            .section-heading h2 {
+                font-size: 29px;
+            }
+
+            .project-card {
+                padding: 23px;
+            }
+
+            .buttons {
+                flex-direction: column;
+                align-items: flex-start;
             }
         }
     </style>
@@ -168,131 +395,353 @@
 <body>
 
 <header>
-    <div class="logo">CyberPulse</div>
+    <div class="container navbar">
 
-    <nav>
-        <a href="#servicios">Servicios</a>
-        <a href="#nosotros">Nosotros</a>
-        <a href="#contacto">Contacto</a>
-    </nav>
+        <a href="#inicio" class="logo">Developer<span>.</span></a>
+
+        <nav aria-label="Navegación principal">
+            <a href="#inicio">Inicio</a>
+            <a href="#sobre-mi">Sobre mí</a>
+            <a href="#habilidades">Habilidades</a>
+            <a href="#proyectos">Proyectos</a>
+            <a href="#contacto">Contacto</a>
+        </nav>
+
+    </div>
 </header>
 
-<section class="hero">
-    <div class="hero-content">
+<main>
 
-        <h1>
-            Soluciones de software
-            <span>para empresas</span>
-        </h1>
+    <section id="inicio" class="hero">
+        <div class="container hero-content">
 
-        <p>
-            Desarrollo de aplicaciones web, automatización de procesos
-            e integración de tecnologías para mejorar la gestión de las
-            organizaciones.
-        </p>
+            <span class="tag">
+                Desarrollador de software | Colombia
+            </span>
 
-        <a href="#contacto" class="button">
-            Contactarnos
-        </a>
+            <h1>
+                Desarrollador<br>
+                Full Stack <span>.NET</span>
+            </h1>
 
-    </div>
-</section>
-
-<section id="servicios" class="section">
-
-    <h2>Servicios</h2>
-
-    <div class="services">
-
-        <div class="service">
-            <h3>Desarrollo de software</h3>
             <p>
-                Desarrollo de aplicaciones empresariales personalizadas
-                de acuerdo con las necesidades de cada organización.
+                Desarrollo soluciones de software empresariales,
+                aplicaciones web y móviles utilizando tecnologías
+                Microsoft. Conecto backend, frontend y bases de datos
+                para construir sistemas completos y funcionales.
             </p>
-        </div>
 
-        <div class="service">
-            <h3>Aplicaciones web</h3>
+            <div class="buttons">
+
+                <a href="#proyectos" class="button button-primary">
+                    Ver mis proyectos
+                </a>
+
+                <a href="#contacto" class="button button-outline">
+                    Contactarme
+                </a>
+
+            </div>
+
+        </div>
+    </section>
+
+    <section id="sobre-mi" class="section about">
+        <div class="container">
+
+            <div class="section-heading">
+                <h2>Sobre <span class="highlight">mí</span></h2>
+            </div>
+
+            <div class="about-content">
+
+                <p>
+                    Soy desarrollador de software enfocado en el
+                    ecosistema Microsoft .NET y en la construcción
+                    de aplicaciones empresariales.
+                </p>
+
+                <p>
+                    Trabajo con C#, ASP.NET Core Web API, Blazor,
+                    .NET MAUI y SQL Server, integrando diferentes
+                    tecnologías para desarrollar soluciones que
+                    respondan a necesidades reales de las organizaciones.
+                </p>
+
+                <p>
+                    Me interesa participar en proyectos de desarrollo,
+                    mantenimiento, optimización e integración de
+                    aplicaciones, aportando soluciones prácticas,
+                    organizadas y escalables.
+                </p>
+
+                <p>
+                    Estoy disponible para colaborar en proyectos
+                    freelance y trabajos remotos.
+                </p>
+
+            </div>
+        </div>
+    </section>
+
+    <section id="habilidades" class="section">
+        <div class="container">
+
+            <div class="section-heading">
+                <h2>Habilidades <span class="highlight">técnicas</span></h2>
+                <p>Tecnologías y herramientas con las que trabajo.</p>
+            </div>
+
+            <div class="skills-grid">
+
+                <article class="skill-card">
+                    <div class="skill-icon">⚙️</div>
+                    <h3>Backend</h3>
+                    <p>
+                        Desarrollo de servicios y APIs para aplicaciones
+                        empresariales.
+                    </p>
+                    <div class="technologies">
+                        <span class="tech">C#</span>
+                        <span class="tech">.NET 10</span>
+                        <span class="tech">ASP.NET Core</span>
+                        <span class="tech">Web API REST</span>
+                        <span class="tech">JWT</span>
+                        <span class="tech">Identity</span>
+                    </div>
+                </article>
+
+                <article class="skill-card">
+                    <div class="skill-icon">💻</div>
+                    <h3>Frontend</h3>
+                    <p>
+                        Desarrollo de interfaces web para sistemas
+                        administrativos y empresariales.
+                    </p>
+                    <div class="technologies">
+                        <span class="tech">Blazor Server</span>
+                        <span class="tech">MudBlazor</span>
+                        <span class="tech">HTML5</span>
+                        <span class="tech">CSS3</span>
+                        <span class="tech">JavaScript</span>
+                    </div>
+                </article>
+
+                <article class="skill-card">
+                    <div class="skill-icon">📱</div>
+                    <h3>Aplicaciones móviles</h3>
+                    <p>
+                        Desarrollo de aplicaciones móviles
+                        multiplataforma.
+                    </p>
+                    <div class="technologies">
+                        <span class="tech">.NET MAUI</span>
+                        <span class="tech">Android</span>
+                        <span class="tech">iOS</span>
+                        <span class="tech">XAML</span>
+                    </div>
+                </article>
+
+                <article class="skill-card">
+                    <div class="skill-icon">🗄️</div>
+                    <h3>Bases de datos</h3>
+                    <p>
+                        Diseño, consultas, procedimientos almacenados
+                        y gestión de información.
+                    </p>
+                    <div class="technologies">
+                        <span class="tech">SQL Server</span>
+                        <span class="tech">Entity Framework Core</span>
+                        <span class="tech">LINQ</span>
+                        <span class="tech">Stored Procedures</span>
+                    </div>
+                </article>
+
+            </div>
+        </div>
+    </section>
+
+    <section id="proyectos" class="section about">
+        <div class="container">
+
+            <div class="section-heading">
+                <h2>Proyecto <span class="highlight">destacado</span></h2>
+                <p>Experiencia práctica en desarrollo de software.</p>
+            </div>
+
+            <article class="project-card">
+
+                <h3>CyberPulseUso</h3>
+
+                <p>
+                    Sistema de gestión empresarial que integra
+                    servicios backend, aplicación web y aplicación
+                    móvil, utilizando tecnologías del ecosistema .NET.
+                </p>
+
+                <div class="project-details">
+
+                    <div class="project-detail">
+                        <strong>Backend</strong>
+                        <span>ASP.NET Core Web API, C#, JWT e Identity.</span>
+                    </div>
+
+                    <div class="project-detail">
+                        <strong>Frontend</strong>
+                        <span>Blazor Server y MudBlazor.</span>
+                    </div>
+
+                    <div class="project-detail">
+                        <strong>Móvil</strong>
+                        <span>.NET MAUI para Android e iOS.</span>
+                    </div>
+
+                    <div class="project-detail">
+                        <strong>Base de datos</strong>
+                        <span>SQL Server y Entity Framework Core.</span>
+                    </div>
+
+                </div>
+
+                <div class="technologies">
+                    <span class="tech">.NET 10</span>
+                    <span class="tech">C#</span>
+                    <span class="tech">Web API</span>
+                    <span class="tech">Blazor</span>
+                    <span class="tech">MAUI</span>
+                    <span class="tech">SQL Server</span>
+                </div>
+
+                <br><br>
+
+                <a
+                    href="https://github.com/jomabero300/CyberPulseUso"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="button button-primary">
+                    Ver código en GitHub ↗
+                </a>
+
+            </article>
+        </div>
+    </section>
+
+    <section class="section services">
+        <div class="container">
+
+            <div class="section-heading">
+                <h2>Servicios <span class="highlight">profesionales</span></h2>
+                <p>Soluciones que puedo desarrollar para tu negocio.</p>
+            </div>
+
+            <div class="services-content">
+
+                <article class="service">
+                    <h3>Desarrollo Web API</h3>
+                    <p>
+                        Creación y mantenimiento de servicios REST,
+                        autenticación, integración y gestión de datos.
+                    </p>
+                </article>
+
+                <article class="service">
+                    <h3>Aplicaciones Blazor</h3>
+                    <p>
+                        Desarrollo de sistemas administrativos,
+                        empresariales y aplicaciones web.
+                    </p>
+                </article>
+
+                <article class="service">
+                    <h3>Aplicaciones móviles</h3>
+                    <p>
+                        Desarrollo y mantenimiento de aplicaciones
+                        Android e iOS con .NET MAUI.
+                    </p>
+                </article>
+
+                <article class="service">
+                    <h3>SQL Server</h3>
+                    <p>
+                        Consultas, procedimientos almacenados,
+                        optimización y mantenimiento de bases de datos.
+                    </p>
+                </article>
+
+                <article class="service">
+                    <h3>Mantenimiento de software</h3>
+                    <p>
+                        Corrección de errores, nuevas funcionalidades
+                        y mejoras en aplicaciones existentes.
+                    </p>
+                </article>
+
+                <article class="service">
+                    <h3>Integración de sistemas</h3>
+                    <p>
+                        Comunicación entre aplicaciones web,
+                        móviles y servicios mediante APIs.
+                    </p>
+                </article>
+
+            </div>
+        </div>
+    </section>
+
+    <section id="contacto" class="section contact">
+        <div class="container contact-content">
+
+            <div class="section-heading">
+                <h2>¿Trabajamos <span class="highlight">juntos?</span></h2>
+            </div>
+
             <p>
-                Sistemas web modernos, seguros y accesibles desde
-                computadores y dispositivos móviles.
+                Estoy interesado en nuevos proyectos y oportunidades
+                de colaboración. Si necesitas desarrollar, mantener
+                o mejorar una aplicación .NET, podemos conversar.
             </p>
+
+            <div class="buttons" style="justify-content:center;">
+
+                <a
+                    href="https://github.com/jomabero300"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="button button-primary">
+                    Mi perfil de GitHub ↗
+                </a>
+
+                <a
+                    href="https://github.com/jomabero300/CyberPulseUso"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="button button-outline">
+                    Mi proyecto ↗
+                </a>
+
+            </div>
+
         </div>
+    </section>
 
-        <div class="service">
-            <h3>Automatización</h3>
-            <p>
-                Automatización de procesos para reducir tareas manuales
-                y mejorar la eficiencia de las organizaciones.
-            </p>
-        </div>
-
-        <div class="service">
-            <h3>Integraciones</h3>
-            <p>
-                Integración de aplicaciones con APIs y servicios externos
-                para conectar diferentes sistemas.
-            </p>
-        </div>
-
-    </div>
-
-</section>
-
-<section id="nosotros" class="section about">
-
-    <div class="about-content">
-
-        <h2>CyberPulse</h2>
-
-        <p>
-            CyberPulse es un proyecto dedicado al desarrollo de soluciones
-            de software personalizadas para organizaciones y empresas.
-        </p>
-
-        <br>
-
-        <p>
-            Nuestro objetivo es utilizar tecnología para simplificar
-            procesos, mejorar la gestión de información y desarrollar
-            herramientas adaptadas a las necesidades de cada cliente.
-        </p>
-
-    </div>
-
-</section>
-
-<section id="contacto" class="section contact">
-
-    <h2>Contacto</h2>
-
-    <p>
-        Para información sobre nuestros servicios,
-        puede ponerse en contacto con nosotros.
-    </p>
-
-    <br>
-
-    <p>
-        <strong>Email:</strong>
-        contacto@cyberpulse.com
-    </p>
-
-</section>
+</main>
 
 <footer>
-
-    <p>
-        © 2026 CyberPulse. Todos los derechos reservados.
-    </p>
-
-    <br>
-
-    <a href="privacidad.html">Política de privacidad</a>
-
-    <a href="terminos.html">Términos del servicio</a>
-
+    <div class="container">
+        <p>
+            © 2026 - Portafolio profesional | Desarrollador Full Stack .NET
+        </p>
+        <p>
+            Desarrollado con HTML y CSS.
+        </p>
+        <p>
+            <a href="https://github.com/jomabero300"
+               target="_blank"
+               rel="noopener noreferrer">
+                GitHub
+            </a>
+        </p>
+    </div>
 </footer>
 
 </body>
