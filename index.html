@@ -99,9 +99,32 @@
                 rgba(56, 189, 248, .13), transparent 40%);
         }
 
-        .hero-content {
-            max-width: 850px;
-        }
+.hero-layout {
+    display: grid;
+    grid-template-columns: 1.5fr 0.7fr;
+    align-items: center;
+    gap: 60px;
+}
+
+.hero-content {
+    max-width: 850px;
+}
+
+.hero-photo {
+    display: flex;
+    justify-content: center;
+}
+
+.hero-photo img {
+    width: 100%;
+    max-width: 340px;
+    aspect-ratio: 4 / 5;
+    object-fit: cover;
+    object-position: center 25%;
+    border-radius: 18px;
+    border: 2px solid var(--border);
+    box-shadow: 0 15px 45px rgba(0, 0, 0, .35);
+}
 
         .tag {
             display: inline-block;
@@ -352,6 +375,16 @@
         }
 
         @media (max-width: 650px) {
+
+            .hero-layout {
+                grid-template-columns: 1fr;
+                gap: 40px;
+            }
+            
+            .hero-photo img {
+                max-width: 260px;
+            }          
+            
             .navbar {
                 flex-direction: column;
                 padding: 18px 0;
@@ -412,8 +445,10 @@
 
 <main>
 
-    <section id="inicio" class="hero">
-        <div class="container hero-content">
+<section id="inicio" class="hero">
+    <div class="container hero-layout">
+
+        <div class="hero-content">
 
             <span class="tag">
                 Desarrollador de software | Colombia
@@ -444,7 +479,14 @@
             </div>
 
         </div>
-    </section>
+
+        <div class="hero-photo">
+            <img src="./foto-perfil.webp"
+                 alt="Fotografía profesional del desarrollador Full Stack .NET">
+        </div>
+
+    </div>
+</section>
 
     <section id="sobre-mi" class="section about">
         <div class="container">
